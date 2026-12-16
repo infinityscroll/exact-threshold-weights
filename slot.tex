@@ -1,0 +1,69 @@
+\section{Exact threshold functions of higher degree}
+
+\begin{theorem}\label{thm:slot}
+Let $D\ge r\ge 1$ be integers, let $b\ge 2$ be even, and put
+$M=3D+1$ and $L=b^r$. There is an explicit exact threshold
+function of degree at most $r$ on $M(rb+1)$ Boolean variables
+such that every integer multilinear polynomial of degree at most $D$
+representing it as an exact threshold function has a nonconstant
+coefficient of magnitude at least $2^L$.
+This is the exact minimum at every degree
+between $r$ and $D$.
+\end{theorem}
+
+\begin{proof}
+Use $M$ slots. In slot $a$ take $r$ groups of $b$ variables
+$x_{a,h,j}$, with $1\le h\le r$ and $1\le j\le b$, and one
+additional variable $z_a$. List the tuples in
+$\{1,\ldots,b\}^r$ in lexicographic order as
+$\tau_0,\ldots,\tau_{L-1}$. Define the function by the equality
+\[
+ \sum_{a=1}^M\left(
+ \sum_{i=0}^{L-1}(-2)^i\prod_{h=1}^r x_{a,h,\tau_i(h)}
+       +2^L z_a\right)=1 .
+\]
+This defines the function on the entire cube. We use just the
+following inputs to test a proposed representation.
+An empty slot has all bits zero. For $i<L$ a slot of type $i$
+has ones precisely at the $r$ positions named by $\tau_i$.
+A slot of type $L$ has only $z_a=1$. The contribution of type $i$
+is $(-2)^i$ in all cases, since $L$ is even.
+
+Let $p$ be an integer multilinear polynomial of degree at most $D$
+vanishing precisely on the true inputs. For averaging, use the
+$M$ bits $z_a$ as a separate block. The other bits can carry
+a tuple and $z_a$ simultaneously in the same slot, since their
+contributions add. Fix any subset $T$ of $m\ge D$ of the $z$ bits
+and set the rest to zero. Average $p$ independently over
+\begin{itemize}
+\item placements of $s_i$ slots of type $i$ for $0\le i<L$,
+with the other tuple positions empty, and
+\item placements of $s_L$ ones on $T$.
+\end{itemize}
+The average agrees with a polynomial $Q_T(s)$ of degree at most
+$D$. Indeed the tuple part of a monomial meeting $k$ distinct
+tuple slots prescribes in each of them a set of allowed nonempty
+types. For each assignment of allowed types to those $k$ specified
+slots, with multiplicities $m_i$, its probability is
+$\prod_{i<L}(s_i)_{m_i}/(M)_k$.
+Sum these disjoint probabilities and multiply by
+$(s_L)_j/(m)_j$ for the $j$ selected $z$ bits, unless the
+monomial uses a bit fixed at zero. This gives degree at most
+$k+j\le D$, including when a monomial reads just part of a tuple.
+
+Write $e_0,\ldots,e_L$ for the coordinate vectors of the count
+space. Set
+\[
+ s=e_0+\sum_{i=0}^{L-1}u_i(2e_i+e_{i+1}).
+\]
+For nonnegative integer $u_i$ with $\sum_i u_i\le D$ these counts
+use at most $M$ tuple slots and $D$ final bits and satisfy $\sum_i (-2)^i s_i=1$. Thus every
+placement is a true input and $Q_T(s)=0$.
+Lemma~\ref{lem:interp} makes this identity hold for all real $u$.
+The $L$ displayed directions are independent by triangularity, so
+their affine translate is the entire equality hyperplane. In
+particular $P_T(t)=Q_T(t e_L)$ vanishes at $\delta=2^{-L}$.
+Its constant is the nonzero integer $p(0)$. On this axis only
+the $z$ bits can be set, so the formula in Lemma~\ref{lem:div}
+holds with $X$ the $M$ such bits and $m_0=D$. This gives the lower bound $2^L$. The defining polynomial realizes equality.
+\end{proof}

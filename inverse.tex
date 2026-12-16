@@ -1,0 +1,86 @@
+\section{Larger weights and a simultaneous family}\label{sec:inv}
+The same interpolation proof applies to an arbitrary binary
+matrix. Logarithms in the following estimates are to base two.
+
+\begin{theorem}\label{thm:inverse}
+Let $A$ be an invertible binary matrix of order $k$,
+$v\in\{0,1\}^k$ and $c=-A^{-1}v$. Suppose $c_i\ne0$.
+For every $D\ge1$ there is a linear exact threshold function
+on $(k+2)D+1$ bits such that
+\[
+                W_D(f)\ge |\operatorname{num}(c_i)| ,
+\]
+where the numerator is taken in lowest terms.
+\end{theorem}
+\begin{proof}
+Use counts $s_0,\ldots,s_k$ and the equality
+$s_0+\sum_{j=1}^k c_j s_j=1$. Denominators may be cleared.
+Block zero has $D+1$ bits, block $i$ has $2D$ and every other
+block has $D$. Restrict block $i$ to each subset of at least
+$D$ bits and average as before. The count vectors
+\[
+              s=e_0+[\,v\mid A\,]^\top u,\qquad
+              u\in\Z_{\ge0}^k,\qquad \sum_j u_j\le D
+\]
+fit in the restricted blocks by binarity. They satisfy the
+equation since $v+Ac=0$. The rows of $[\,v\mid A\,]$ are
+independent, so Lemma~\ref{lem:interp} forces vanishing of the
+average on the full affine hyperplane. Its restriction to
+the $i$th axis therefore has a root at $1/c_i$.
+Apply Lemma~\ref{lem:div} to block $i$.
+\end{proof}
+
+\begin{corollary}\label{cor:large}
+For $k=\lfloor(n-1)/D\rfloor-2$ tending to infinity, an explicit
+linear equality on $n$ bits forces
+\[
+                \log W_D(f)\ \ge\
+                \tfrac12 k\log k-2k-o(k).
+\]
+\end{corollary}
+\begin{proof}
+Use the binary matrices in the Main Theorem of Alon and
+V\~u \cite{av}. They have an inverse entry of magnitude at least
+$2^{(k/2)\log k-2k-o(k)}$ and can be constructed in polynomial
+time. Find such an entry by computing the inverse, take $v$ to
+be the corresponding unit vector, and use the fact that the
+absolute numerator is at least the magnitude. Pad with unused
+bits, which may be fixed to zero in any representation.
+\end{proof}
+
+\begin{corollary}\label{cor:simultaneous}
+There is a polynomial-time constructible family of linear
+equalities $f_n$, independent of $\epsilon$ and $d$, such
+that for every fixed $0<\epsilon<1$ and all sufficiently large
+$n$,
+\[
+       \log W_d(f_n)\ge c\epsilon\, n/d
+       \qquad(1\le d\le n^{1-\epsilon})
+\]
+for an absolute constant $c>0$.
+\end{corollary}
+\begin{proof}
+Partition the bits into $h=1+\lfloor\log n\rfloor$ disjoint
+groups of size $m=\lfloor n/h\rfloor$, ignoring the remainder.
+For each $D=1,2,4,\ldots,2^{h-1}$ use a different group to
+implement Corollary~\ref{cor:large} at arity $m$, omitting
+groups with $\lfloor(m-1)/D\rfloor-2<1$. Normalize each left
+side to have right side one. Test whether the sum of all the
+left sides equals one. The coefficients are rational with
+polynomial bit length even after clearing denominators, by
+the determinant formula for the inverse.
+
+For a specified $d$ take the least such $D\ge d$. For large
+$n$ in the stated range, $d\le D<2d$ and
+$k=\lfloor(m-1)/D\rfloor-2=\Omega(n/(d\log n))$.
+In particular $\log k\ge(\epsilon/2)\log n$ uniformly there.
+Setting every other group to zero recovers its individual
+equality, and this substitution cannot increase any coefficient
+magnitude. Apply Corollary~\ref{cor:large} and monotonicity
+in the degree.
+\end{proof}
+
+For example, a single family forces weights exponential in
+$n^{1/10}$ at degree $\lfloor n^{9/10}\rfloor$. For any fixed
+degree bound chosen in advance, Theorem~\ref{thm:binary} already
+gives an elementary family with no need for the matrix result.

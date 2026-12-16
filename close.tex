@@ -1,0 +1,46 @@
+\section{Verification, conventions and limitations}
+For each $n\ge64$ one elementary equality on exactly $n$ bits
+satisfies
+\[
+   W_d=2^{\lfloor\sqrt n/2\rfloor-2}
+   \qquad(1\le d\le\lfloor\sqrt n\rfloor).
+\]
+Indeed take $D=\lfloor\sqrt n\rfloor$ and
+$L=\lfloor D/2\rfloor-2$ in Theorem~\ref{thm:binary},
+adding all spare bits to the last block. The proof there
+requires only lower bounds on block sizes. Thus this conclusion
+uses neither an inverse matrix estimate nor a choice of
+$\epsilon$.
+
+The Lean theorems \texttt{exact\_weight} and
+\texttt{sqrt\_tradeoff} prove Theorem~\ref{thm:binary} and
+the preceding assertion, respectively. Sections 2--4 are
+proved on paper.
+
+
+Theorems~\ref{thm:binary} and \ref{thm:slot} give exact values.
+Theorems~\ref{thm:inverse} and \ref{thm:slotplus} give lower
+bounds. No assertion that these families maximize weight over
+all functions is required. For fixed $r$ and $n/D\to\infty$,
+Theorem~\ref{thm:slotplus} gives
+$\log W_D(f)=\Omega_r((n/D)^r\log(n/D))$
+as a lower bound, taking
+$b=\lfloor(n/(3D+1)-2)/(r+1)\rfloor$ and padding.
+Here and in the higher-degree assertions we take $D\ge r$.
+
+If distinct powers of a variable are counted as distinct
+monomials before reduction on the Boolean cube, a qualification
+is necessary. On a fixed nonempty support of size $j$, there
+are $\binom Dj$ monomials of total degree at most $D$ using
+exactly that support, by counting positive exponent tuples.
+Multilinearization adds their coefficients. Thus a lower bound
+$B$ here gives a bound $B/\binom D{\lfloor D/2\rfloor}$ in
+that convention. In particular the elementary linear family
+still gives exponential weights in $n/D$ for
+$D\le n^{1/2-\epsilon}$, for fixed $\epsilon>0$.
+Integer normalization matters throughout, since one can rescale
+a real equality freely.
+
+\paragraph{Research process.}
+AI assistance was used for the arguments, literature search,
+code, formalization and writing.

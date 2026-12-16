@@ -1,0 +1,153 @@
+\input{preamble}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\color{ink}\textbf{RESEARCH PREPRINT}\hfill 16 December 2026}
+\par\smallskip\hrule\bigskip
+{\LARGE\bfseries\noindent Exponential weights for polynomial\\[3pt]
+representations of linear equalities\par}
+\begin{abstract}
+We exhibit a linear equality on $2D(L+1)+1$ Boolean variables
+whose minimum integer weight is exactly $2^L$ at every degree
+from one to $D$. This gives a Beigel-type lower bound for exact
+threshold functions, a problem posed by Babai, Hansen, Podolskii
+and Sun. A single explicit family forces weight
+$2^{\Omega_\epsilon(n/d)}$ simultaneously at all degrees
+$d\le n^{1-\epsilon}$ for any fixed $\epsilon>0$.
+The proof uses interpolation on an integer simplex and a
+divisibility argument on restrictions of the last block.
+For the elementary construction we characterize every polynomial
+of degree at most $D$ vanishing on the true inputs, and we extend
+the weight lower bounds to defining polynomials of higher degree.
+\end{abstract}
+
+\section{A linear equality with no reduction in weight}
+All inputs are in $\{0,1\}^n$. A polynomial $p$ represents a Boolean
+function $f$ as an exact threshold function if $f(x)=1$ precisely
+when $p(x)=0$. We take multilinear polynomials with integer
+coefficients, measuring the largest absolute value of a
+nonconstant coefficient, as in \cite{bhps}. Write $W_d(f)$ for
+the least such weight among representations of degree at most $d$.
+Writing an integer threshold on the other side is equivalent.
+The assertion below concerns equality, so the representing
+polynomial is free to have either sign on every false input.
+
+Beigel \cite{beigel} obtained a degree versus weight lower bound for
+polynomials representing a linear threshold function by sign.
+Babai, Hansen, Podolskii and Sun \cite[Section 4]{bhps} asked for
+an analogue for exact threshold functions. The following theorem
+gives an exact tradeoff for a family of linear equalities.
+
+\begin{theorem}\label{thm:binary}
+Let $D,L\ge1$ be integers. Use $L+1$ disjoint blocks of bits,
+indexed from zero to $L$. Block zero has $2D+1$ bits and all
+others have $2D$. Denote the number of ones in block $i$ by $s_i$.
+For the function
+\[
+ f_{D,L}(x)=\mathbf 1\left\{\sum_{i=0}^L(-2)^i s_i=1\right\}
+ \qquad\text{on }n=2D(L+1)+1\text{ bits},
+\]
+we have $W_d(f_{D,L})=2^L$ for every $1\le d\le D$.
+\end{theorem}
+
+The upper bound is the defining equality. For the lower bound we
+use only true inputs and the false input zero. For example, at
+$D=2$, $L=3$ the equation $s_0-2s_1+4s_2-8s_3=1$ uses 17
+bits. Every quadratic representation has a coefficient of
+absolute value at least eight. The proof also works when the
+representation has arbitrary real coefficients on monomials
+meeting the earlier blocks, provided its constant is nonzero
+and the last-block coefficients and constant are integral.
+
+\subsection{Two elementary lemmas}
+For $j\ge0$ write $(t)_j=t(t-1)\cdots(t-j+1)$, with
+$(t)_0=1$, and $\binom tj=(t)_j/j!$.
+
+\begin{lemma}[Simplex interpolation]\label{lem:interp}
+A real polynomial in $m$ variables of total degree at most $D$
+vanishing at all $u\in\Z_{\ge0}^m$ with $\sum u_i\le D$
+vanishes identically.
+\end{lemma}
+\begin{proof}
+The products $\prod_i\binom{u_i}{a_i}$, $\sum a_i\le D$, form
+a basis by their leading monomials. Order the indices and
+evaluation points by total sum, using the same order for ties.
+The evaluation matrix is lower triangular with ones on the
+diagonal since a nonzero entry requires $u_i\ge a_i$ for all $i$.
+\end{proof}
+
+\begin{lemma}[Isolating a coefficient]\label{lem:div}
+Let $X$ be a finite set, and let integers $a_S$ be given for
+$S\subseteq X$, $|S|\le D$, with $a_\varnothing\ne0$.
+Suppose $m_0\ge D$, $|X|\ge m_0+D$ and $\delta$ is rational
+with reduced positive denominator $R$. For each $T\subseteq X$
+of size $m\ge m_0$, suppose the polynomial
+\[
+  P_T(t)=\sum_{j=0}^D A_j(T)\frac{(t)_j}{(m)_j},\qquad
+  A_j(T)=\sum_{\substack{S\subseteq T\\ |S|=j}} a_S
+\]
+vanishes at $\delta$. Then some nonempty $S$ has
+$|a_S|\ge R$. In fact all coefficients at the highest nonzero
+order on $X$ are multiples of $R$.
+\end{lemma}
+\begin{proof}
+Let $J$ be the largest size of a set with $a_S\ne0$.
+It is positive since $P_X$ has a root and nonzero constant.
+The polynomial $(m)_J P_T(t)$ has integer coefficients and
+its coefficient of $t^J$ is $A_J(T)$. Write $\delta=p/R$ in
+lowest terms. Multiplication by $R^J$ at the root and reduction
+modulo $R$ gives $R\mid A_J(T)$, even when the degree drops.
+For each $S$ of size $J$, choose $B\subseteq X\setminus S$
+of size $m_0$. Then
+\[
+       a_S=\sum_{U\subseteq S}(-1)^{J-|U|}A_J(B\cup U).
+\]
+Indeed all $J$-sets missing a point of $S$ cancel. Every term
+is divisible by $R$, proving the claim.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:binary}}
+Let $p$ represent the function at degree at most $D$.
+Let $X$ be the bits of the last block. For every $T\subseteq X$
+of size $m\ge D$ fix the bits in $X\setminus T$ to zero.
+Average $p$ uniformly at the specified counts in each remaining
+block, independently across blocks. A monomial choosing $j_i$
+bits in the block of remaining size $m_i$ contributes, apart
+from its coefficient, the factor
+\[
+              \prod_{i=0}^L (s_i)_{j_i}/(m_i)_{j_i},
+\]
+unless it contains a bit fixed to zero. Thus the average
+agrees with a polynomial $Q_T(s)$ of degree at most $D$.
+
+With $e_i$ the coordinate vectors in count space, consider
+\begin{equation}\label{eq:grid}
+       s=e_0+\sum_{i=0}^{L-1} u_i(2e_i+e_{i+1}).
+\end{equation}
+For nonnegative integral $u$ of sum at most $D$, these counts
+fit in the restricted blocks. The first is at most $1+2D$,
+each intermediate count is at most $2D$, and $s_L\le D$.
+Each direction preserves the equality since
+$2(-2)^i+(-2)^{i+1}=0$. Every input averaged at such a point
+is true, and consequently $Q_T(s)=0$. By Lemma~\ref{lem:interp}
+after substitution, the same is true for all real $u$.
+The directions are independent by triangularity and hence
+span the direction space of the equality hyperplane.
+
+In particular $P_T(t)=Q_T(te_L)$ vanishes at $t=(-2)^{-L}$.
+On this axis all monomials involving previous blocks disappear.
+The polynomial has exactly the form of Lemma~\ref{lem:div},
+with $a_S$ the coefficients of $p$ supported entirely on the last
+block, $a_\varnothing=p(0)\ne0$ and $m_0=D$. Apply that lemma
+with $R=2^L$. This proves $W_D(f_{D,L})\ge2^L$ and the lower
+degrees follow by inclusion. \hfill$\square$
+
+\input{rigidity}
+\input{inverse}
+\input{slot}
+\input{slotplus}
+\input{close}
+\input{references}
+\end{document}

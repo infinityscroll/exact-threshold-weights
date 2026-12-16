@@ -1,0 +1,13 @@
+D=1 L=11 translated count grids feasible, 24 placements
+D=2 L=8 translated count grids feasible, 171 placements
+D=3 L=7 translated count grids feasible, 816 placements
+D=4 L=6 translated count grids feasible, 2380 placements
+D=5 L=5 translated count grids feasible, 4368 placements
+D=6 L=4 translated count grids feasible, 5005 placements
+D=7 L=3 translated count grids feasible, 3432 placements
+D=12 L=2 translated count grids feasible, 6188 placements
+D=20 L=1 translated count grids feasible, 1771 placements
+D=1 L=2, full-rank lower minors for all 4 parameter restrictions
+D=1 L=3, full-rank lower minors for all 5 parameter restrictions
+D=2 L=1, full-rank lower minors for all 6 parameter restrictions
+D=2 L=2, full-rank lower minors for all 10 parameter restrictions

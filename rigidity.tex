@@ -1,0 +1,84 @@
+\section{The full space of vanishing polynomials}\label{sec:rigid}
+The same example has a stronger property. We identify multilinear
+polynomials with functions on the Boolean cube and reduce products
+by $x_i^2=x_i$. Let $\mathcal P_j$ be the real multilinear
+polynomials of degree at most $j$, with $\mathcal P_{-1}=0$.
+Write $F=\sum_{i=0}^L(-2)^i s_i-1$.
+
+\begin{theorem}\label{thm:rigid}
+For the blocks of Theorem~\ref{thm:binary} and $0\le d\le D$,
+\[
+ \{p\in\mathcal P_d:p|_{\{F=0\}}=0\}
+                   = F\mathcal P_{d-1}.
+\]
+Multiplication by $F$ is injective on $\mathcal P_{d-1}$.
+In particular the evaluation matrix on the true inputs with
+columns indexed by all monomials of degree at most $d$ has
+rank exactly $\binom nd$.
+\end{theorem}
+\begin{proof}
+We allow a prior restriction of $a_i$ disjoint pairs of bits
+in block $i$, fixing one bit of each pair to one and the other
+to zero. Put $A=\sum_i a_i\le D$. We prove the factorization for
+the restricted equation and all degrees $d\le D-A$, by induction
+on $d$ simultaneously over such restrictions.
+
+First the remaining cube gives an interpolation set for the
+restricted count hyperplane. Write the original counts as in
+\eqref{eq:grid}, using
+\[
+     u_i=a_{i+1}+\mathbf1_{i=0}\lfloor a_0/2\rfloor+v_i
+     \qquad (0\le i<L),\quad
+     v\in\Z_{\ge0}^L,\quad \sum v_i\le D-A .
+\]
+If block $i$ originally had $m_i$ bits, then
+$a_i\le s_i\le m_i-a_i$. Indeed at $v=0$ the first count
+is between $a_0$ and $1+2A-a_0$, using
+$1+2\lfloor a_0/2\rfloor\ge a_0$. For $i>0$ the count is
+$a_i+2a_{i+1}+\mathbf1_{i=1}\lfloor a_0/2\rfloor$ with
+$a_{L+1}=0$. This is between $a_i$ and $2A-a_i$.
+Varying $v$ adds at most $2(D-A)$ to any count. Consequently
+all these counts are feasible after fixing the pairs, and
+subtracting the vector of fixed ones gives a translated
+simplex for the remaining counts. In particular the restricted
+slice is nonempty, proving the case $d=0$.
+
+Write $F'$ for the restricted equation. For a transposition
+$\tau$ of two remaining bits $x,y$ of the same block,
+\[
+                   p-\tau p=(x-y)q
+\]
+with $q$ independent of those bits and of degree at most $d-1$.
+If $p$ vanishes on the slice, $q$ vanishes after fixing this
+additional pair to $(1,0)$. By induction
+$q=F'|_{(1,0)}h$ on the remaining bits with $\deg h\le d-2$.
+Since $x-y$ kills equal pairs and the two orders of an unequal
+pair give the same restricted equation,
+$p-\tau p=F'(x-y)h$ on the cube. The space $F'\mathcal P_{d-1}$
+is invariant under permutations within blocks. As transpositions
+generate these permutations, $p$ differs from its average by a
+member of that space.
+
+The average is a polynomial in the remaining counts of total
+degree at most $d$, by the monomial calculation in the proof of
+Theorem~\ref{thm:binary}. It vanishes on the entire affine
+hyperplane by the translated simplex and Lemma~\ref{lem:interp}.
+As an ordinary polynomial it is divisible by the affine equation
+with quotient of degree at most $d-1$, by taking that equation
+as one coordinate. Substitution of the counts and reduction on
+the cube give the desired factorization. The reverse inclusion
+is immediate.
+
+For injectivity in the original cube, on the highest homogeneous
+part of a nonzero multiplier of degree $j<d$ the degree $j+1$
+component of the product acts by adding one new variable with
+its nonzero weight. Scaling each subset basis vector by the
+product of its weights conjugates this map to the unweighted
+operator $U$ adding each missing index once. In the orthonormal
+subset basis, direct counting gives
+$U^*U-UU^*=(n-2j)I$ on level $j$. Off-diagonal exchanges cancel,
+and the two diagonal counts are $n-j$ and $j$. Thus
+$\|Uq\|_2^2\ge(n-2j)\|q\|_2^2$ and $2j<n$.
+The rank assertion follows by subtracting
+$\dim\mathcal P_{d-1}$ from $\dim\mathcal P_d$.
+\end{proof}

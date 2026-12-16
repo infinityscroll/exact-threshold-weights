@@ -1,0 +1,98 @@
+\subsection{A stronger bound from binary inverses}
+
+\begin{theorem}\label{thm:slotplus}
+Let $D\ge r\ge 1$ and $b\ge 2$ be integers. Suppose that an invertible
+binary matrix $A$ of order $b$ has an inverse entry of magnitude
+$R>1$. Put $K=b^{r-1}$ and $M=3D+1$. There is an exact threshold
+function of degree at most $r$ on
+\[
+                       N=M\big((r+1)b+2\big)
+\]
+Boolean variables such that every integer multilinear exact
+representation of degree at most $D$ has a nonconstant coefficient
+of magnitude at least $R^K$. In particular, for all sufficiently
+large $b$ one can achieve
+\[
+ \log_2 W \ \ge\
+ b^r\left(\tfrac12\log_2 b-2-o(1)\right)
+\]
+by an explicit construction, with $o(1)$ depending only on $b$.
+\end{theorem}
+
+\begin{proof}
+Choose $i,j$ with $|(A^{-1})_{ij}|=R$. Define $\lambda_0=1$ and
+for $h=1,\ldots,K$ put
+\[
+          c_h=-\lambda_{h-1}A^{-1}e_j,\qquad
+          \lambda_h=(c_h)_i .
+\]
+Then $|\lambda_K|=R^K$. Set $\sigma=\operatorname{sgn}(\lambda_K)$.
+List the tuples in $\{1,\ldots,b\}^{r-1}$ as
+$\alpha_1,\ldots,\alpha_K$, with a single empty tuple if $r=1$.
+Each of the $M$ slots contains $(r-1)$ groups of $b$ prefix bits
+$x_{p,q}$, two groups of $b$ bits $y_q^+,y_q^-$, and bits $u,z$.
+Use the following slot polynomial, suppressing the slot index,
+\[
+ F=u+|\lambda_K|z+
+ \sum_{h=1}^K\left(\prod_{p=1}^{r-1}x_{p,\alpha_h(p)}\right)
+       \sum_{q=1}^b(c_h)_q(y_q^+-y_q^-).
+\]
+The function tests whether the sum of $F$ over the slots is one.
+All coefficients are rational and denominators can be cleared.
+
+In addition to an empty slot, allow two types $U,Z$ having only
+$u$ or only $z$ set to one, respectively. For each $h$,
+nonempty $S\subseteq\{1,\ldots,b\}$ and sign $\pm$, allow a type
+$T_{h,S}^\pm$ having exactly the prefix bits named by $\alpha_h$
+and the indicated $y_q^\pm$ for $q\in S$ set to one. Its value is
+$\pm\sum_{q\in S}(c_h)_q$. Write $v$ for the vector of values
+on nonempty types.
+
+We show that the nonnegative integer vectors $a$ with
+$v^\top a=0$ and $\sum a_i\le 3$ span the hyperplane $v^\perp$.
+For this purpose identify each type with its count unit vector,
+abbreviate $T_{h,\{q\}}^\pm$ to $T_{h,q}^\pm$, put $B_0=U$
+and put $B_h=T_{h,i}^+$ for $h\ge1$. A linear functional vanishing
+on the indicated vectors must vanish in particular on
+\begin{align*}
+ &T_{h,S}^+ + T_{h,S}^- ,\\
+ &T_{h,S}^+ + T_{h,S'}^+ + T_{h,S\cup S'}^-
+                    &&(S\cap S'=\varnothing),\\
+ &T_{h,S_p}^+ + \mathbf{1}_{p=j}B_{h-1}
+                    &&(S_p=\{q:A_{pq}=1\},\ 1\le p\le b),\\
+ &Z+T_{K,i}^{-\sigma}.
+\end{align*}
+In the second line both sets are nonempty. All $S_p$ in the third
+line are nonempty by invertibility. The first two lines force
+opposite signs and additivity of the functional on each subset.
+If its value at $U$ is $\beta$, the third line determines its
+vector of values on the positive singletons of successive groups
+as $\beta c_h$, by induction using invertibility of $A$.
+The last line then fixes its value at $Z$ as $\beta|\lambda_K|$.
+Thus the annihilator consists precisely of the multiples of $v$,
+as required.
+
+For a proposed representation of weight $W$ let $Q_T(s)$ be its average at type
+counts $s$ as in Theorem~\ref{thm:slot}. Here again we allow $Z$ independently of the
+other types, restricting its bits to any subset $T$ of size at
+least $D$ and averaging them separately. In particular, no $Z$ bit
+is needed to encode any other type. Only the fact that each
+tested type specifies a fixed nonempty bit pattern was used there,
+so $\deg Q_T\le D$. Take a basis $a_1,\ldots,a_m$ of $v^\perp$
+from the vectors just exhibited. At every point
+\[
+                    s=U+\sum_{j=1}^m t_j a_j
+\]
+with nonnegative integer $t_j$ of sum at most $D$, the total
+count is at most $1+3D=M$ and the $Z$ count is at most $D$
+since only the last kind of relation uses $Z$, once.
+Every placement is a true input.
+By Lemma~\ref{lem:interp}, $Q_T$ vanishes on $v^\top s=1$.
+Consequently $Q_T(tZ)$ vanishes at $t=R^{-K}$. At zero its
+value is a nonzero integer. Since the final block consists of
+single bits, Lemma~\ref{lem:div} applies with $m_0=D$. Its
+denominator is at least $R^K$, even for nonintegral $R$.
+For the last assertion take the binary matrices of
+Alon and V\~u~\cite[Main Theorem]{av} with
+$\log_2 R\ge (b/2)\log_2 b-2b-o(b)$.
+\end{proof}

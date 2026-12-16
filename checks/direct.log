@@ -1,0 +1,21 @@
+D 1 L 5 bits 13 true 85 degree 1 columns 14 exact rank 13 multiples 1
+D 2 L 1 bits 9 true 51 degree 1 columns 10 exact rank 9 multiples 1
+D 2 L 1 bits 9 true 51 degree 2 columns 46 exact rank 36 multiples 10
+D 2 L 2 bits 13 true 365 degree 1 columns 14 exact rank 13 multiples 1
+D 2 L 2 bits 13 true 365 degree 2 columns 92 exact rank 78 multiples 14
+D 2 L 3 bits 17 true 3091 degree 1 columns 18 exact rank 17 multiples 1
+D 2 L 3 bits 17 true 3091 degree 2 columns 154 exact rank 136 multiples 18
+D 2 L 4 bits 21 true 24045 degree 1 columns 22 exact rank 21 multiples 1
+D 2 L 4 bits 21 true 24045 degree 2 columns 232 exact rank 210 multiples 22
+D 3 L 1 bits 13 true 552 degree 1 columns 14 exact rank 13 multiples 1
+D 3 L 1 bits 13 true 552 degree 2 columns 92 exact rank 78 multiples 14
+D 3 L 1 bits 13 true 552 degree 3 columns 378 exact rank 286 multiples 92
+D 3 L 2 bits 19 true 12488 degree 1 columns 20 exact rank 19 multiples 1
+D 3 L 2 bits 19 true 12488 degree 2 columns 191 exact rank 171 multiples 20
+D 3 L 2 bits 19 true 12488 degree 3 columns 1160 exact rank 969 multiples 191
+axis 1 12 grid 13 monomial types 14 individual extractions 2
+axis 2 8 grid 45 monomial types 55 individual extractions 10
+axis 3 5 grid 56 monomial types 84 individual extractions 41
+axis 4 4 grid 70 monomial types 126 individual extractions 162
+axis 5 3 grid 56 monomial types 126 individual extractions 637
+axis 6 2 grid 28 monomial types 84 individual extractions 2509

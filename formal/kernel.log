@@ -1,0 +1,51 @@
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Coefficient
+'Equality.coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Coefficient
+Axis
+'Equality.from_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Axis
+Average
+'Equality.one_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Average
+Simplex
+'Equality.simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Simplex
+Space
+'Equality.Span.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Space
+Blocks
+'Equality.aff_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equality.on_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Blocks
+Grid
+'Equality.interpolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Grid
+Reduce
+'Equality.ungroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equality.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Reduce
+Main
+'Equality.affine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Main
+Chain
+'Equality.chain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Chain
+Linear
+'Equality.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equality.eval_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Linear
+Exact
+'Equality.exact_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Exact
+Arity
+'Equality.every_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equality.sqrt_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Arity
+Applications
+'Equality.full_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equality.nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equality.example_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Applications
+Checked Equality.exact_weight and Equality.sqrt_tradeoff in a fresh directory.
